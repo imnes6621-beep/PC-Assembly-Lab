@@ -1,0 +1,9 @@
+{
+  "name": "pc-assembly-lab",
+  "version": "1.0.0",
+  "description": "PC Assembly Lab — สื่อการสอนประกอบคอมพิวเตอร์ (Interactive Web Application)",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}

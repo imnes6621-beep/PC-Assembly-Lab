@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="th" data-surface="cloud" data-accent="blue">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC Assembly Lab — สื่อการสอนประกอบคอมพิวเตอร์ (Desktop Landscape)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Backdrop -->
+    <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- Fixed Left Sidebar (272px) -->
+    <aside id="sidebar" class="sidebar" aria-label="เมนูหลัก">
+      <div class="sidebar-top">
+        <!-- Brand -->
+        <div class="brand-header">
+          <div class="brand-icon" aria-hidden="true">
+            <i data-lucide="cpu"></i>
+          </div>
+          <div class="brand-text">
+            <h1>PC Assembly Lab</h1>
+            <p>สื่อการสอนประกอบคอมพิวเตอร์</p>
+          </div>
+          <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="ปิดเมนู">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <!-- Role Switcher -->
+        <div class="role-switcher-card">
+          <div class="role-switcher-header">
+            <span><i data-lucide="repeat" class="inline-xs"></i> มุมมองผู้ใช้งาน</span>
+            <span class="badge badge-accent">ตัวอย่าง</span>
+          </div>
+          <div class="role-tabs" role="tablist" aria-label="เลือกบทบาทผู้ใช้งาน">
+            <button class="role-tab active" data-role="student" role="tab" aria-selected="true">
+              <i data-lucide="graduation-cap"></i>
+              <span>นักเรียน</span>
+            </button>
+            <button class="role-tab" data-role="teacher" role="tab" aria-selected="false">
+              <i data-lucide="user-check"></i>
+              <span>ครูผู้สอน</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Navigation Menu -->
+        <div class="nav-section">
+          <div id="navSectionLabel" class="nav-section-label">เมนูสำหรับนักเรียน</div>
+          <nav id="sidebarNav" class="nav-list" aria-label="รายการหน้า"></nav>
+        </div>
+
+        <!-- Sidebar Course / Class Progress Widget -->
+        <div id="sidebarWidget" class="sidebar-widget"></div>
+      </div>
+
+      <!-- User Profile Footer + Quick Theme Trigger -->
+      <div class="sidebar-footer">
+        <div class="profile-card">
+          <div id="profileAvatar" class="profile-avatar">นร</div>
+          <div class="profile-info">
+            <div id="profileName" class="profile-name">นายธนกฤต ใจดี</div>
+            <div id="profileMeta" class="profile-meta">
+              <span class="status-dot"></span>
+              <span id="profileRoleText">นักเรียน • ชั้น ม.4/1</span>
+            </div>
+          </div>
+          <button id="sidebarThemeBtn" class="icon-btn subtle" title="ตั้งค่าสีธีม" aria-label="ตั้งค่าสีธีม">
+            <i data-lucide="settings"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Floating Theme Customization Popover -->
+    <div id="themePopover" class="theme-popover" role="dialog" aria-label="ตั้งค่าโทนสีหน้าจอ" hidden>
+      <div class="popover-header">
+        <div class="popover-title">
+          <i data-lucide="sliders-horizontal"></i>
+          <span>ตั้งค่าโทนสีหน้าจอ</span>
+        </div>
+        <button id="closeThemePopover" class="icon-btn xs" aria-label="ปิดหน้าต่างปรับโทนสี">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="popover-section">
+        <div class="popover-label">1. โทนสีพื้นหลัง (สบายตา)</div>
+        <div class="surface-grid">
+          <button class="surface-swatch active" data-surface="cloud">
+            <span class="swatch-circle" style="background:#F6F7F9;"></span>
+            <span>ขาวนวล</span>
+          </button>
+          <button class="surface-swatch" data-surface="paper">
+            <span class="swatch-circle" style="background:#FAF8F5;"></span>
+            <span>อุ่นตา</span>
+          </button>
+          <button class="surface-swatch" data-surface="mint">
+            <span class="swatch-circle" style="background:#E6F4EC;"></span>
+            <span>มิ้นต์</span>
+          </button>
+          <button class="surface-swatch" data-surface="lavender">
+            <span class="swatch-circle" style="background:#F1EEFA;"></span>
+            <span>ม่วงอ่อน</span>
+          </button>
+          <button class="surface-swatch" data-surface="dim">
+            <span class="swatch-circle" style="background:#181A1F;"></span>
+            <span>มืด</span>
+          </button>
+        </div>
+      </div>
+      <div class="popover-section">
+        <div class="popover-label">2. สีไฮไลต์เมนู</div>
+        <div class="accent-grid">
+          <button class="accent-chip active" data-accent="blue">
+            <span class="accent-dot" style="background:#3B82F6;"></span>ฟ้า
+          </button>
+          <button class="accent-chip" data-accent="emerald">
+            <span class="accent-dot" style="background:#10B981;"></span>เขียว
+          </button>
+          <button class="accent-chip" data-accent="indigo">
+            <span class="accent-dot" style="background:#6366F1;"></span>คราม
+          </button>
+          <button class="accent-chip" data-accent="amber">
+            <span class="accent-dot" style="background:#D97706;"></span>ส้ม
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Notifications Popover -->
+    <div id="notifPopover" class="notif-popover" role="dialog" aria-label="การแจ้งเตือน" hidden>
+      <div class="popover-header">
+        <div class="popover-title">
+          <i data-lucide="bell"></i>
+          <span>การแจ้งเตือนล่าสุด</span>
+        </div>
+        <button id="markAllReadBtn" class="link-btn">อ่านทั้งหมด</button>
+      </div>
+      <div id="notifList" class="notif-list"></div>
+    </div>
+
+    <!-- Main Right Area -->
+    <div class="main-column">
+      <!-- Top Bar (64px) -->
+      <header class="top-header">
+        <div class="header-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" aria-label="เปิดเมนู">
+            <i data-lucide="menu"></i>
+          </button>
+          <nav class="breadcrumb" aria-label="ตำแหน่งปัจจุบัน">
+            <span class="crumb-root">หน้าหลัก</span>
+            <i data-lucide="chevron-right" class="crumb-sep"></i>
+            <span id="headerTitle" class="crumb-current">สื่อการสอน</span>
+          </nav>
+        </div>
+
+        <div class="header-right">
+          <label class="search-input-wrap" for="globalSearch">
+            <i data-lucide="search"></i>
+            <input id="globalSearch" type="search" placeholder="ค้นหาบทเรียน, อุปกรณ์..." autocomplete="off" />
+          </label>
+
+          <button id="notifBtn" class="icon-btn header-square" aria-label="การแจ้งเตือน" title="การแจ้งเตือน">
+            <i data-lucide="bell"></i>
+            <span id="notifDot" class="notif-dot"></span>
+          </button>
+
+          <div class="mode-pill">
+            <i data-lucide="monitor"></i>
+            <span>โหมดหน้าจอคอมพิวเตอร์ (16:9)</span>
+          </div>
+
+          <button id="topThemeBtn" class="theme-trigger-btn">
+            <span class="accent-dot live-accent-dot"></span>
+            <span>ปรับโทนสี</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Workspace -->
+      <main id="mainWorkspace" class="main-workspace" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal Overlay (Lesson Reader, Quiz, Create Assignment, Quick Grade) -->
+  <div id="modalOverlay" class="modal-overlay" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <div id="modalBadgeWrap"></div>
+          <h3 id="modalTitle" class="modal-title"></h3>
+        </div>
+        <button id="closeModalBtn" class="icon-btn subtle" aria-label="ปิดหน้าต่าง">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
