@@ -11,6 +11,60 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
+  <!-- Login Gate Screen (Step 1 for Student & Teacher) -->
+  <div id="loginOverlay" class="login-overlay" hidden>
+    <div class="login-card" role="dialog" aria-modal="true" aria-labelledby="loginHeading">
+      <div class="login-brand">
+        <div class="brand-icon lg"><i data-lucide="cpu"></i></div>
+        <div>
+          <h1 id="loginHeading">PC Assembly Lab</h1>
+          <p>ระบบสื่อการสอนประกอบคอมพิวเตอร์ออนไลน์ (Web Application)</p>
+        </div>
+      </div>
+
+      <div class="login-role-tabs" role="tablist" aria-label="เลือกประเภทผู้ใช้งาน">
+        <button type="button" class="login-role-tab active" data-login-role="student" role="tab" aria-selected="true">
+          <i data-lucide="graduation-cap"></i>
+          <span>เข้าสู่ระบบผู้เรียน (นักเรียน)</span>
+        </button>
+        <button type="button" class="login-role-tab" data-login-role="teacher" role="tab" aria-selected="false">
+          <i data-lucide="user-check"></i>
+          <span>เข้าสู่ระบบผู้สอน (ครู)</span>
+        </button>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label id="loginIdLabel" for="loginUserId">รหัสนักเรียน</label>
+          <input id="loginUserId" class="form-control" type="text" value="6604101" required />
+        </div>
+        <div class="form-group">
+          <label id="loginNameLabel" for="loginUserName">ชื่อ-นามสกุล</label>
+          <input id="loginUserName" class="form-control" type="text" value="นายธนกฤต ใจดี" required />
+        </div>
+        <div class="form-group" id="loginRoomGroup">
+          <label for="loginUserRoom">ห้องเรียน</label>
+          <select id="loginUserRoom" class="form-control">
+            <option value="ม.4/1" selected>มัธยมศึกษาปีที่ 4/1</option>
+            <option value="ม.4/2">มัธยมศึกษาปีที่ 4/2</option>
+            <option value="ม.4/3">มัธยมศึกษาปีที่ 4/3</option>
+            <option value="ม.4/4">มัธยมศึกษาปีที่ 4/4</option>
+          </select>
+        </div>
+
+        <div id="loginFlowHint" class="tip-callout">
+          <strong>ขั้นตอนการเรียนสำหรับผู้เรียน</strong>
+          รับชมวิดีโอแนะนำ (ห้ามข้าม) → ทำ Pre-test → ดูวิดีโอ 3D ประจำบท (ห้ามข้าม) → ทำ Post-test และบันทึกคะแนนอัตโนมัติ
+        </div>
+
+        <button type="submit" class="btn btn-primary login-submit-btn">
+          <i data-lucide="log-in"></i>
+          <span id="loginSubmitText">เข้าสู่ระบบในฐานะนักเรียน</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
   <div class="app-shell">
     <!-- Mobile Backdrop -->
     <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
@@ -35,8 +89,8 @@
         <!-- Role Switcher -->
         <div class="role-switcher-card">
           <div class="role-switcher-header">
-            <span><i data-lucide="repeat" class="inline-xs"></i> มุมมองผู้ใช้งาน</span>
-            <span class="badge badge-accent">ตัวอย่าง</span>
+            <span><i data-lucide="repeat" class="inline-xs"></i> สลับสิทธิ์ผู้ใช้งาน</span>
+            <span class="badge badge-accent">Live Sync</span>
           </div>
           <div class="role-tabs" role="tablist" aria-label="เลือกบทบาทผู้ใช้งาน">
             <button class="role-tab active" data-role="student" role="tab" aria-selected="true">
@@ -60,7 +114,7 @@
         <div id="sidebarWidget" class="sidebar-widget"></div>
       </div>
 
-      <!-- User Profile Footer + Quick Theme Trigger -->
+      <!-- User Profile Footer + Theme + Logout -->
       <div class="sidebar-footer">
         <div class="profile-card">
           <div id="profileAvatar" class="profile-avatar">นร</div>
@@ -71,8 +125,11 @@
               <span id="profileRoleText">นักเรียน • ชั้น ม.4/1</span>
             </div>
           </div>
-          <button id="sidebarThemeBtn" class="icon-btn subtle" title="ตั้งค่าสีธีม" aria-label="ตั้งค่าสีธีม">
+          <button id="sidebarThemeBtn" class="icon-btn xs" title="ตั้งค่าสีธีม" aria-label="ตั้งค่าสีธีม">
             <i data-lucide="settings"></i>
+          </button>
+          <button id="logoutBtn" class="icon-btn xs" title="ออกจากระบบ / เปลี่ยนบัญชี" aria-label="ออกจากระบบ">
+            <i data-lucide="log-out"></i>
           </button>
         </div>
       </div>
@@ -188,7 +245,7 @@
     </div>
   </div>
 
-  <!-- Reusable Modal Overlay (Lesson Reader, Quiz, Create Assignment, Quick Grade) -->
+  <!-- Reusable Modal Overlay (Intro Video, 3-Stage Lesson Modal, Student Detail, Edit Video, Create Assignment, Quick Grade) -->
   <div id="modalOverlay" class="modal-overlay" hidden>
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
