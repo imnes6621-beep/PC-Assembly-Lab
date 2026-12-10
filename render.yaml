@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: pc-assembly-lab
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: "node server.js"
+    envVars:
+      - key: TEACHER_INVITE_CODE
+        value: TEACHER-PC2026

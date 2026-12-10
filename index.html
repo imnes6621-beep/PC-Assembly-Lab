@@ -1,251 +1,184 @@
 <!DOCTYPE html>
-<html lang="th" data-surface="cloud" data-accent="blue">
+<html lang="th" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PC Assembly Lab — สื่อการสอนประกอบคอมพิวเตอร์ (Desktop Landscape)</title>
+  <title>PC Assembly Lab — Interactive Hardware Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body>
-  <!-- Login Gate Screen (Step 1 for Student & Teacher) -->
-  <div id="loginOverlay" class="login-overlay" hidden>
-    <div class="login-card" role="dialog" aria-modal="true" aria-labelledby="loginHeading">
-      <div class="login-brand">
-        <div class="brand-icon lg"><i data-lucide="cpu"></i></div>
-        <div>
-          <h1 id="loginHeading">PC Assembly Lab</h1>
-          <p>ระบบสื่อการสอนประกอบคอมพิวเตอร์ออนไลน์ (Web Application)</p>
-        </div>
-      </div>
+<body data-portal="auth">
 
-      <div class="login-role-tabs" role="tablist" aria-label="เลือกประเภทผู้ใช้งาน">
-        <button type="button" class="login-role-tab active" data-login-role="student" role="tab" aria-selected="true">
-          <i data-lucide="graduation-cap"></i>
-          <span>เข้าสู่ระบบผู้เรียน (นักเรียน)</span>
-        </button>
-        <button type="button" class="login-role-tab" data-login-role="teacher" role="tab" aria-selected="false">
-          <i data-lucide="user-check"></i>
-          <span>เข้าสู่ระบบผู้สอน (ครู)</span>
-        </button>
-      </div>
-
-      <form id="loginForm" class="login-form">
-        <div class="form-group">
-          <label id="loginIdLabel" for="loginUserId">รหัสนักเรียน</label>
-          <input id="loginUserId" class="form-control" type="text" value="6604101" required />
-        </div>
-        <div class="form-group">
-          <label id="loginNameLabel" for="loginUserName">ชื่อ-นามสกุล</label>
-          <input id="loginUserName" class="form-control" type="text" value="นายธนกฤต ใจดี" required />
-        </div>
-        <div class="form-group" id="loginRoomGroup">
-          <label for="loginUserRoom">ห้องเรียน</label>
-          <select id="loginUserRoom" class="form-control">
-            <option value="ม.4/1" selected>มัธยมศึกษาปีที่ 4/1</option>
-            <option value="ม.4/2">มัธยมศึกษาปีที่ 4/2</option>
-            <option value="ม.4/3">มัธยมศึกษาปีที่ 4/3</option>
-            <option value="ม.4/4">มัธยมศึกษาปีที่ 4/4</option>
-          </select>
-        </div>
-
-        <div id="loginFlowHint" class="tip-callout">
-          <strong>ขั้นตอนการเรียนสำหรับผู้เรียน</strong>
-          รับชมวิดีโอแนะนำ (ห้ามข้าม) → ทำ Pre-test → ดูวิดีโอ 3D ประจำบท (ห้ามข้าม) → ทำ Post-test และบันทึกคะแนนอัตโนมัติ
-        </div>
-
-        <button type="submit" class="btn btn-primary login-submit-btn">
-          <i data-lucide="log-in"></i>
-          <span id="loginSubmitText">เข้าสู่ระบบในฐานะนักเรียน</span>
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <div class="app-shell">
-    <!-- Mobile Backdrop -->
-    <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
-
-    <!-- Fixed Left Sidebar (272px) -->
-    <aside id="sidebar" class="sidebar" aria-label="เมนูหลัก">
-      <div class="sidebar-top">
-        <!-- Brand -->
-        <div class="brand-header">
-          <div class="brand-icon" aria-hidden="true">
-            <i data-lucide="cpu"></i>
+  <!-- ===================================================================
+       1. VISUAL SPLIT-SCREEN AUTH PORTAL (Real Backend Auth + Strict RBAC)
+       =================================================================== -->
+  <section id="authPortal" class="auth-portal" hidden>
+    <div class="auth-shell">
+      <!-- Left Visual Showcase -->
+      <div class="auth-visual">
+        <img src="assets/hero-workbench.jpg" alt="PC Assembly Workbench 3D" class="auth-visual-img" />
+        <div class="auth-visual-overlay">
+          <div class="auth-brand-pill">
+            <span class="brand-mark"><i data-lucide="cpu"></i></span>
+            <span>PC Assembly Lab</span>
+            <span class="tag-pill">Interactive 3D Studio</span>
           </div>
-          <div class="brand-text">
-            <h1>PC Assembly Lab</h1>
-            <p>สื่อการสอนประกอบคอมพิวเตอร์</p>
-          </div>
-          <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="ปิดเมนู">
-            <i data-lucide="x"></i>
-          </button>
-        </div>
-
-        <!-- Role Switcher -->
-        <div class="role-switcher-card">
-          <div class="role-switcher-header">
-            <span><i data-lucide="repeat" class="inline-xs"></i> สลับสิทธิ์ผู้ใช้งาน</span>
-            <span class="badge badge-accent">Live Sync</span>
-          </div>
-          <div class="role-tabs" role="tablist" aria-label="เลือกบทบาทผู้ใช้งาน">
-            <button class="role-tab active" data-role="student" role="tab" aria-selected="true">
-              <i data-lucide="graduation-cap"></i>
-              <span>นักเรียน</span>
-            </button>
-            <button class="role-tab" data-role="teacher" role="tab" aria-selected="false">
-              <i data-lucide="user-check"></i>
-              <span>ครูผู้สอน</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Dynamic Navigation Menu -->
-        <div class="nav-section">
-          <div id="navSectionLabel" class="nav-section-label">เมนูสำหรับนักเรียน</div>
-          <nav id="sidebarNav" class="nav-list" aria-label="รายการหน้า"></nav>
-        </div>
-
-        <!-- Sidebar Course / Class Progress Widget -->
-        <div id="sidebarWidget" class="sidebar-widget"></div>
-      </div>
-
-      <!-- User Profile Footer + Theme + Logout -->
-      <div class="sidebar-footer">
-        <div class="profile-card">
-          <div id="profileAvatar" class="profile-avatar">นร</div>
-          <div class="profile-info">
-            <div id="profileName" class="profile-name">นายธนกฤต ใจดี</div>
-            <div id="profileMeta" class="profile-meta">
-              <span class="status-dot"></span>
-              <span id="profileRoleText">นักเรียน • ชั้น ม.4/1</span>
+          <div class="auth-visual-copy">
+            <h2>เรียนรู้การประกอบคอมพิวเตอร์<br />แบบเห็นภาพจริงทุกขั้นตอน</h2>
+            <div class="auth-feature-grid">
+              <div class="auth-feat"><i data-lucide="play-circle"></i><span>4 บท • 12 หัวข้อย่อย</span></div>
+              <div class="auth-feat"><i data-lucide="shield-check"></i><span>แยกสิทธิ์ครู / นักเรียนจริง</span></div>
+              <div class="auth-feat"><i data-lucide="cpu"></i><span>ห้องจำลองประกอบ PC</span></div>
+              <div class="auth-feat"><i data-lucide="database"></i><span>Backend + Database จริง</span></div>
             </div>
           </div>
-          <button id="sidebarThemeBtn" class="icon-btn xs" title="ตั้งค่าสีธีม" aria-label="ตั้งค่าสีธีม">
-            <i data-lucide="settings"></i>
-          </button>
-          <button id="logoutBtn" class="icon-btn xs" title="ออกจากระบบ / เปลี่ยนบัญชี" aria-label="ออกจากระบบ">
-            <i data-lucide="log-out"></i>
-          </button>
         </div>
       </div>
-    </aside>
 
-    <!-- Floating Theme Customization Popover -->
-    <div id="themePopover" class="theme-popover" role="dialog" aria-label="ตั้งค่าโทนสีหน้าจอ" hidden>
-      <div class="popover-header">
-        <div class="popover-title">
-          <i data-lucide="sliders-horizontal"></i>
-          <span>ตั้งค่าโทนสีหน้าจอ</span>
-        </div>
-        <button id="closeThemePopover" class="icon-btn xs" aria-label="ปิดหน้าต่างปรับโทนสี">
-          <i data-lucide="x"></i>
-        </button>
-      </div>
-      <div class="popover-section">
-        <div class="popover-label">1. โทนสีพื้นหลัง (สบายตา)</div>
-        <div class="surface-grid">
-          <button class="surface-swatch active" data-surface="cloud">
-            <span class="swatch-circle" style="background:#F6F7F9;"></span>
-            <span>ขาวนวล</span>
-          </button>
-          <button class="surface-swatch" data-surface="paper">
-            <span class="swatch-circle" style="background:#FAF8F5;"></span>
-            <span>อุ่นตา</span>
-          </button>
-          <button class="surface-swatch" data-surface="mint">
-            <span class="swatch-circle" style="background:#E6F4EC;"></span>
-            <span>มิ้นต์</span>
-          </button>
-          <button class="surface-swatch" data-surface="lavender">
-            <span class="swatch-circle" style="background:#F1EEFA;"></span>
-            <span>ม่วงอ่อน</span>
-          </button>
-          <button class="surface-swatch" data-surface="dim">
-            <span class="swatch-circle" style="background:#181A1F;"></span>
-            <span>มืด</span>
-          </button>
-        </div>
-      </div>
-      <div class="popover-section">
-        <div class="popover-label">2. สีไฮไลต์เมนู</div>
-        <div class="accent-grid">
-          <button class="accent-chip active" data-accent="blue">
-            <span class="accent-dot" style="background:#3B82F6;"></span>ฟ้า
-          </button>
-          <button class="accent-chip" data-accent="emerald">
-            <span class="accent-dot" style="background:#10B981;"></span>เขียว
-          </button>
-          <button class="accent-chip" data-accent="indigo">
-            <span class="accent-dot" style="background:#6366F1;"></span>คราม
-          </button>
-          <button class="accent-chip" data-accent="amber">
-            <span class="accent-dot" style="background:#D97706;"></span>ส้ม
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Floating Notifications Popover -->
-    <div id="notifPopover" class="notif-popover" role="dialog" aria-label="การแจ้งเตือน" hidden>
-      <div class="popover-header">
-        <div class="popover-title">
-          <i data-lucide="bell"></i>
-          <span>การแจ้งเตือนล่าสุด</span>
-        </div>
-        <button id="markAllReadBtn" class="link-btn">อ่านทั้งหมด</button>
-      </div>
-      <div id="notifList" class="notif-list"></div>
-    </div>
-
-    <!-- Main Right Area -->
-    <div class="main-column">
-      <!-- Top Bar (64px) -->
-      <header class="top-header">
-        <div class="header-left">
-          <button id="openSidebarBtn" class="icon-btn mobile-only" aria-label="เปิดเมนู">
-            <i data-lucide="menu"></i>
-          </button>
-          <nav class="breadcrumb" aria-label="ตำแหน่งปัจจุบัน">
-            <span class="crumb-root">หน้าหลัก</span>
-            <i data-lucide="chevron-right" class="crumb-sep"></i>
-            <span id="headerTitle" class="crumb-current">สื่อการสอน</span>
-          </nav>
-        </div>
-
-        <div class="header-right">
-          <label class="search-input-wrap" for="globalSearch">
-            <i data-lucide="search"></i>
-            <input id="globalSearch" type="search" placeholder="ค้นหาบทเรียน, อุปกรณ์..." autocomplete="off" />
-          </label>
-
-          <button id="notifBtn" class="icon-btn header-square" aria-label="การแจ้งเตือน" title="การแจ้งเตือน">
-            <i data-lucide="bell"></i>
-            <span id="notifDot" class="notif-dot"></span>
-          </button>
-
-          <div class="mode-pill">
-            <i data-lucide="monitor"></i>
-            <span>โหมดหน้าจอคอมพิวเตอร์ (16:9)</span>
+      <!-- Right Auth Form Card -->
+      <div class="auth-panel">
+        <div class="auth-panel-inner">
+          <div class="auth-mode-switch" role="tablist">
+            <button type="button" class="auth-mode-btn active" data-auth-mode="login">เข้าสู่ระบบ</button>
+            <button type="button" class="auth-mode-btn" data-auth-mode="register">สมัครสมาชิกใหม่</button>
           </div>
 
-          <button id="topThemeBtn" class="theme-trigger-btn">
-            <span class="accent-dot live-accent-dot"></span>
-            <span>ปรับโทนสี</span>
+          <!-- Separate Portal Role Selector (Strictly enforced on server!) -->
+          <div class="portal-select-row">
+            <button type="button" class="portal-select-card active" data-auth-role="student">
+              <span class="portal-icon student"><i data-lucide="graduation-cap"></i></span>
+              <div>
+                <strong>สำหรับนักเรียน</strong>
+                <span>เข้าเรียน • วิดีโอ • แบบทดสอบ</span>
+              </div>
+            </button>
+            <button type="button" class="portal-select-card" data-auth-role="teacher">
+              <span class="portal-icon teacher"><i data-lucide="shield"></i></span>
+              <div>
+                <strong>สำหรับครูผู้สอน</strong>
+                <span>Dashboard เรียลไทม์ • ตรวจงาน</span>
+              </div>
+            </button>
+          </div>
+
+          <div id="authErrorBox" class="auth-error-box" hidden></div>
+
+          <!-- LOGIN FORM -->
+          <form id="loginForm" class="auth-form">
+            <div class="field">
+              <label id="loginIdLabel" for="loginIdentifier">รหัสนักเรียน หรือ อีเมล</label>
+              <input id="loginIdentifier" class="input" type="text" placeholder="เช่น 6604101" required autocomplete="username" />
+            </div>
+            <div class="field">
+              <label for="loginPassword">รหัสผ่าน</label>
+              <input id="loginPassword" class="input" type="password" placeholder="กรอกรหัสผ่าน" required autocomplete="current-password" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="loginSubmitBtn">
+              <i data-lucide="log-in"></i>
+              <span id="loginBtnLabel">เข้าสู่ระบบนักเรียน</span>
+            </button>
+
+            <div class="demo-credentials-box">
+              <div class="demo-cred-title"><i data-lucide="key-round"></i> บัญชีทดสอบระบบ (คลิกกรอกอัตโนมัติ)</div>
+              <div class="demo-cred-btns">
+                <button type="button" class="demo-chip" id="fillStudentDemoBtn">นักเรียน: 6604101 / 123456</button>
+                <button type="button" class="demo-chip teacher" id="fillTeacherDemoBtn">ครูผู้สอน: T-001 / teacher123</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- REGISTER FORM -->
+          <form id="registerForm" class="auth-form" hidden>
+            <div class="field-row-2">
+              <div class="field">
+                <label id="regCodeLabel" for="regUserCode">รหัสนักเรียน</label>
+                <input id="regUserCode" class="input" type="text" placeholder="เช่น 6604199" required />
+              </div>
+              <div class="field" id="regRoomField">
+                <label for="regRoom">ห้องเรียน</label>
+                <select id="regRoom" class="input">
+                  <option value="ม.4/1">ม.4/1</option>
+                  <option value="ม.4/2">ม.4/2</option>
+                  <option value="ม.4/3">ม.4/3</option>
+                  <option value="ม.4/4">ม.4/4</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="regName">ชื่อ-นามสกุล</label>
+              <input id="regName" class="input" type="text" placeholder="เช่น นายสมชาย ใจดี" required />
+            </div>
+            <div class="field">
+              <label for="regPassword">ตั้งรหัสผ่าน (อย่างน้อย 6 ตัวอักษร)</label>
+              <input id="regPassword" class="input" type="password" minlength="6" placeholder="••••••••" required autocomplete="new-password" />
+            </div>
+            <div class="field" id="regInviteField" hidden>
+              <label for="regInviteCode">รหัสเชิญสำหรับครูผู้สอน (ตรวจสอบฝั่ง Backend)</label>
+              <input id="regInviteCode" class="input" type="password" placeholder="กรอกรหัสเชิญ (ทดสอบ: TEACHER-PC2026)" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="regSubmitBtn">
+              <i data-lucide="user-plus"></i>
+              <span id="regBtnLabel">สมัครสมาชิกนักเรียน</span>
+            </button>
+          </form>
+
+          <div class="auth-backend-badge" id="authBackendBadge">
+            <span class="pulse-dot"></span>
+            <span>เชื่อมต่อ Backend API &amp; ฐานข้อมูลพร้อมใช้งาน</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       2. MAIN APPLICATION SHELL (Distinct Top-Nav Studio — Zero Role Switcher!)
+       =================================================================== -->
+  <div id="appRoot" class="studio-shell" hidden>
+    <!-- Floating Glass Top Navigation Bar -->
+    <header id="studioNavbar" class="studio-navbar">
+      <div class="navbar-inner">
+        <div class="nav-brand-group">
+          <div class="brand-mark"><i data-lucide="cpu"></i></div>
+          <div class="brand-copy">
+            <strong>PC Assembly Lab</strong>
+            <span id="portalRoleBadge" class="portal-badge student">STUDENT STUDIO</span>
+          </div>
+        </div>
+
+        <!-- Center Navigation Pills (Strictly Student OR Teacher — Never Both!) -->
+        <nav id="topNavPills" class="top-nav-pills" aria-label="เมนูหลัก"></nav>
+
+        <!-- Right Controls (Theme + User Pill + Real Logout) -->
+        <div class="nav-right-group">
+          <button id="themeToggleBtn" class="icon-pill-btn" title="สลับโหมดสว่าง / มืด" aria-label="สลับโหมดสว่างหรือมืด">
+            <i data-lucide="moon" id="themeToggleIcon"></i>
+          </button>
+
+          <div class="user-chip">
+            <span id="userAvatarBadge" class="user-avatar">นร</span>
+            <div class="user-chip-text">
+              <strong id="userDisplayName">-</strong>
+              <span id="userDisplayMeta">-</span>
+            </div>
+          </div>
+
+          <button id="logoutBtn" class="btn btn-ghost-danger btn-sm" title="ออกจากระบบ">
+            <i data-lucide="log-out"></i>
+            <span>ออกจากระบบ</span>
           </button>
         </div>
-      </header>
+      </div>
+    </header>
 
-      <!-- Scrollable Workspace -->
-      <main id="mainWorkspace" class="main-workspace" tabindex="-1"></main>
-    </div>
+    <!-- Main Dynamic Workspace -->
+    <main id="studioWorkspace" class="studio-workspace"></main>
   </div>
 
-  <!-- Reusable Modal Overlay (Intro Video, 3-Stage Lesson Modal, Student Detail, Edit Video, Create Assignment, Quick Grade) -->
+  <!-- Reusable Modal (Intro Video Theatre, Student Drill-Down, Create Assignment, Quick Grade, Edit Video) -->
   <div id="modalOverlay" class="modal-overlay" hidden>
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
@@ -253,7 +186,7 @@
           <div id="modalBadgeWrap"></div>
           <h3 id="modalTitle" class="modal-title"></h3>
         </div>
-        <button id="closeModalBtn" class="icon-btn subtle" aria-label="ปิดหน้าต่าง">
+        <button id="closeModalBtn" class="icon-pill-btn" aria-label="ปิดหน้าต่าง">
           <i data-lucide="x"></i>
         </button>
       </div>
@@ -262,7 +195,7 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="app.js"></script>
